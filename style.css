@@ -1,0 +1,126 @@
+/* style.css - Manual Traffic Signal Control (vanilla CSS) */
+
+:root{
+  --bg: #0f1720;
+  --card: #0b1220;
+  --muted: rgba(255,255,255,0.28);
+  --accent: #3aa1ff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#071021 0%, #0d1824 100%);
+  color:#e6eef6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+  min-height:100vh;
+}
+
+.container{
+  width:100%;
+  max-width:820px;
+  text-align:center;
+}
+
+/* header */
+.header h1{
+  margin:0 0 8px 0;
+  font-size:36px;
+  letter-spacing:0.5px;
+}
+.subtitle{
+  margin:0 0 32px 0;
+  color:var(--muted);
+}
+
+/* signal area */
+.signal-area{ display:flex; justify-content:center; margin-bottom:28px; }
+.signal{
+  width:180px;
+  padding:26px;
+  border-radius:28px;
+  background: linear-gradient(180deg,#0c1620,#0b1220);
+  box-shadow: 0 18px 60px rgba(2,8,20,0.6), inset 0 8px 30px rgba(255,255,255,0.02);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:center;
+}
+
+/* lights */
+.light{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:#0f2230;
+  opacity:0.22;
+  transition: all 260ms cubic-bezier(.2,.9,.2,1);
+  box-shadow: inset 0 -14px 30px rgba(0,0,0,0.6);
+}
+.light.red{ background: radial-gradient(circle at 30% 25%, #5b0b0b, #2b0b0b); }
+.light.yellow{ background: radial-gradient(circle at 30% 25%, #7a6600, #3d3002); }
+.light.green{ background: radial-gradient(circle at 30% 25%, #0a5b20, #08311a); }
+
+/* active glow */
+.light.active{
+  opacity:1;
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:
+    0 30px 60px rgba(2,8,20,0.6),
+    0 0 60px currentColor;
+}
+
+/* color glows */
+.light.red.active{ color: rgba(255,80,80,0.98); filter: drop-shadow(0 12px 40px rgba(255,80,80,0.14)); }
+.light.yellow.active{ color: rgba(255,220,110,0.98); filter: drop-shadow(0 12px 40px rgba(255,220,110,0.12)); }
+.light.green.active{ color: rgba(80,255,160,0.98); filter: drop-shadow(0 12px 40px rgba(80,255,160,0.12)); }
+
+/* controls */
+.btn-row{
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  margin-bottom:12px;
+}
+.btn{
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.04);
+  color:#e6eef6;
+  padding:12px 26px;
+  border-radius:28px;
+  font-weight:700;
+  cursor:pointer;
+  min-width:120px;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.btn:active{ transform: translateY(2px); }
+.btn:focus{ outline: none; box-shadow: 0 0 0 6px rgba(58,161,255,0.06); }
+
+/* active button */
+.btn.active{
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(2,6,20,0.6);
+}
+
+/* status */
+.status{
+  color:var(--muted);
+  margin:0;
+  font-size:15px;
+  padding-top:6px;
+}
+
+/* responsive */
+@media (max-width:520px){
+  .signal{ width:140px; padding:18px; }
+  .light{ width:82px; height:82px; }
+  .btn{ min-width:84px; padding:10px 14px; }
+  .header h1{ font-size:22px; }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manual Traffic Signal Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Manual Traffic Signal Control</h1>
+      <p class="subtitle">A modern, minimalistic web UI for traffic light control.</p>
+    </header>
+
+    <section class="signal-area" aria-label="Traffic light">
+      <div class="signal">
+        <div class="light red" id="light-red" data-color="red" aria-hidden="false"></div>
+        <div class="light yellow" id="light-yellow" data-color="yellow" aria-hidden="true"></div>
+        <div class="light green" id="light-green" data-color="green" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Controls">
+      <div class="btn-row" role="toolbar">
+        <button class="btn" id="btn-red" data-target="red">Red</button>
+        <button class="btn" id="btn-yellow" data-target="yellow">Yellow</button>
+        <button class="btn" id="btn-green" data-target="green">Green</button>
+      </div>
+      <p id="status" class="status" aria-live="polite">Status: Red Light Active</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
